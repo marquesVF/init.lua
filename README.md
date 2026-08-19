@@ -107,10 +107,13 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | Mapping | Description |
 |---------|-------------|
 | `<leader>q` | Close current buffer (refuses if modified; force with `:bd!`) |
+| `<leader>ca` | Copy absolute file path to clipboard |
+| `<leader>cp` | Copy relative file path to clipboard |
 | `<leader>da` | Close all buffers except current |
 | `<leader>ls` | List buffers |
 | `<leader>f` | Format current file |
 | `<leader>s` | Search word under cursor (visual mode: search selection) |
+| `<leader>pv` | Open netrw file explorer |
 | `<leader><leader>` | Reload configuration |
 
 ### Navigation
