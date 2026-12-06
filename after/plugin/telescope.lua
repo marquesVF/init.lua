@@ -1,7 +1,40 @@
 local builtin = require('telescope.builtin')
-vim.keymap.set('n', '<leader>ff', builtin.find_files, {})
-vim.keymap.set('n', '<C-p>', builtin.git_files, {})
+local actions = require('telescope.actions')
+local state = require('telescope.actions.state')
+
+vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Find files' })
+vim.keymap.set('n', '<C-p>', builtin.git_files, { desc = 'Git files' })
 -- Install the following dependency for grep search to work: https://github.com/BurntSushi/ripgrep#installation
-vim.keymap.set('n', '<leader>fg', builtin.live_grep, {})
-vim.keymap.set('n', '<leader>fb', builtin.buffers, {})
+vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Live grep' })
+
+-- Modal buffer picker: centered float, most-recently-used order,
+-- <C-x> deletes the buffer under the cursor.
+vim.keymap.set('n', '<leader>fb', function()
+    builtin.buffers({
+        prompt_title = ' Buffers',
+        sorting_strategy = 'ascending',
+        show_all = true,
+        layout_config = {
+            width = 0.6,
+            height = 0.4,
+            prompt_position = 'top',
+        },
+        mappings = {
+            i = {
+                ['<C-x>'] = function(prompt_bufnr)
+                    local entry = state.get_selected_entry()
+                    actions.close(prompt_bufnr)
+                    vim.api.nvim_buf_delete(entry.bufnr, {})
+                end,
+            },
+            n = {
+                ['x'] = function(prompt_bufnr)
+                    local entry = state.get_selected_entry()
+                    actions.close(prompt_bufnr)
+                    vim.api.nvim_buf_delete(entry.bufnr, {})
+                end,
+            },
+        },
+    })
+end, { desc = 'Buffer list' })
 
