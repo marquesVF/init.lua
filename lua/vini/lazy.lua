@@ -18,7 +18,7 @@ return {
     -- Telescope
     {
         "nvim-telescope/telescope.nvim",
-        tag = "0.1.4",
+        tag = "0.1.8",
         dependencies = { "nvim-lua/plenary.nvim" },
     },
 
@@ -44,44 +44,36 @@ return {
     { "tveskag/nvim-blame-line" },
     { "tpope/vim-rhubarb" },
 
-    -- LSP and Autocompletion
+    -- LSP Support
+    { "neovim/nvim-lspconfig" },
     {
-        "VonHeikemen/lsp-zero.nvim",
-        branch = "v2.x",
-        dependencies = {
-            -- LSP Support
-            { "neovim/nvim-lspconfig" },
-            {
-                "williamboman/mason.nvim",
-                build = function()
-                    pcall(vim.cmd, "MasonUpdate")
-                end,
-            },
-            { "williamboman/mason-lspconfig.nvim" },
-            { "nvimtools/none-ls.nvim" },
+        "williamboman/mason.nvim",
+        build = function()
+            pcall(vim.cmd, "MasonUpdate")
+        end,
+    },
+    { "williamboman/mason-lspconfig.nvim" },
+    { "nvimtools/none-ls.nvim" },
 
-            -- Autocompletion
-            { "hrsh7th/cmp-buffer" },
-            { "hrsh7th/cmp-nvim-lsp" },
-            { "hrsh7th/cmp-path" },
-            { "hrsh7th/nvim-cmp" },
-            {
-                "L3MON4D3/LuaSnip",
-                dependencies = { "rafamadriz/friendly-snippets" },
-            },
-        },
+    -- Autocompletion
+    { "hrsh7th/cmp-buffer" },
+    { "hrsh7th/cmp-nvim-lsp" },
+    { "hrsh7th/cmp-path" },
+    { "hrsh7th/nvim-cmp" },
+    {
+        "L3MON4D3/LuaSnip",
+        dependencies = { "rafamadriz/friendly-snippets" },
     },
 
     -- UI Components
     { "nvim-tree/nvim-web-devicons" },
     { "nvim-tree/nvim-tree.lua" },
-    { "romgrk/barbar.nvim",         dependencies = "nvim-web-devicons" },
+    { "romgrk/barbar.nvim", dependencies = "nvim-web-devicons" },
     { "preservim/nerdcommenter" },
     { "maxmellon/vim-jsx-pretty" },
     { "jiangmiao/auto-pairs" },
     { "onsails/lspkind.nvim" },
     { "nvim-lualine/lualine.nvim" },
-    { "akinsho/bufferline.nvim" },
     { "glepnir/lspsaga.nvim" },
     { "mhinz/vim-signify" },
     { "Pocco81/auto-save.nvim" },
@@ -95,11 +87,9 @@ return {
     },
 
     -- Rust
-    { "neovim/nvim-lspconfig" },
     { "mrcjkb/rustaceanvim", version = '^6' }, -- It is suggested to pin to tagged releases to avoid breaking changes.
 
     -- Debugging
-    { "nvim-lua/plenary.nvim" },
     { "mfussenegger/nvim-dap" },
 
     -- File system

@@ -3,12 +3,12 @@ vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 
 -- moving between splits
-vim.keymap.set("n", "<C-j>", "<C-W><C-j>")
-vim.keymap.set("n", "<C-k>", "<C-W><C-k>")
-vim.keymap.set("n", "<C-l>", "<C-W><C-l>")
-vim.keymap.set("n", "<C-h>", "<C-W><C-h>")
+vim.keymap.set("n", "<C-j>", "<C-w><C-j>")
+vim.keymap.set("n", "<C-k>", "<C-w><C-k>")
+vim.keymap.set("n", "<C-l>", "<C-w><C-l>")
+vim.keymap.set("n", "<C-h>", "<C-w><C-h>")
 
--- all the following were defined by someone else on the internet
+-- move selected lines up/down in visual mode
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
@@ -19,14 +19,19 @@ vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 
 -- buffers
---vim.keymap.set("n", "<leader>q", ":bd<CR>")
 vim.keymap.set("n", "<leader>da", ':silent! execute "%bd|e#|bd#"<CR>')
 vim.keymap.set("n", "<leader>ls", ':ls<CR>')
 -- end buffers
 vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
 
+-- reload config safely (never source a .lua file as vimscript)
 vim.keymap.set("n", "<leader><leader>", function()
-    vim.cmd("so")
+    for _, mod in pairs(package.loaded) do
+        if mod:match("^vini%.") then
+            require("plenary.reload").reload_module(mod, true)
+        end
+    end
+    vim.cmd("Lazy load")
 end)
 
 -- Terminal shortcuts
@@ -34,9 +39,16 @@ vim.keymap.set('t', '<Esc>', "<C-\\><C-n>") -- exit terminal-mode with ESC
 vim.keymap.set('n', '<leader>nt', ":edit term://zsh <CR> i") -- nt: new HORIZONTAL terminal entering insert mode
 vim.keymap.set('n', '<leader>nvt', ":vsplit term://zsh <CR> i") -- nvt: new VERTICAL terminal entering insert mode
 
--- Move text up and down
-vim.keymap.set("v", "J", ":move '>+1<CR>gv-gv", opts)
-vim.keymap.set("v", "K", ":move '<-2<CR>gv-gv", opts)
+-- search word under cursor / selection with telescope
+vim.keymap.set("n", "<leader>s", function()
+    require("telescope.builtin").grep_string({ word = true })
+end, { desc = "Search word under cursor" })
+vim.keymap.set("v", "<leader>s", "y/<C-r>h<CR>cnoiw", { desc = "Search selection" })
+
+-- quickfix list navigation
+vim.keymap.set("n", "<leader>qf", "<cmd>cfirst<CR>zz")
+vim.keymap.set("n", "[q", "<cmd>cprevious<CR>zz")
+vim.keymap.set("n", "]q", "<cmd>cnext<CR>zz")
 
 -- Resize panel
 vim.keymap.set('n', '<leader>=', ":resize +5 <CR>") -- nt: new terminal

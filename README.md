@@ -13,26 +13,23 @@ This Neovim configuration is designed for modern developers who work across mult
 
 - 🔍 **Telescope** — Fuzzy finding for files, grep, buffers, and LSP references
 - 🌳 **Treesitter** — Advanced syntax highlighting and code understanding
-- 💡 **LSP Support** — IntelliSense, code actions, go-to-definition, and more
+- 💡 **LSP Support** — IntelliSense, code actions, go-to-definition, and more (native `vim.lsp` API)
 - ✨ **Autocompletion** — Context-aware completions with snippets
-- 📁 **File Explorer** — nvim-tree with git integration
+- 📁 **File Explorer** — nvim-tree with git integration (oil.nvim available as a buffer-based alternative)
 - 🎨 **VS Code Theme** — Familiar dark theme with transparency
 - 🔧 **Formatting** — Prettier integration for web development
 - 🦀 **Rust Tools** — Enhanced Rust development experience
-- 🧪 **Jest Runner** — Run and debug JavaScript/TypeScript tests
 - 📊 **Git Integration** — Fugitive, blame line, and diff tools
 - 💾 **Session Management** — Auto-save and restore sessions
 - 📝 **Modern UI** — Noice command line, notifications, and status line
 
-## Prerequisites
+## Requirements
 
-### Required Dependencies
-
-| Dependency | Purpose | Installation |
+| Requirement | Purpose | Installation |
 |------------|---------|--------------|
-| **Neovim 0.9+** | Core editor | [neovim.io](https://neovim.io) or `brew install neovim` |
+| **Neovim 0.12+** | Core editor (native `vim.lsp.config` API and treesitter `main` branch) | [neovim.io](https://neovim.io) or `brew install neovim` |
 | **Git** | Plugin management & fugitive | `sudo apt install git` or `brew install git` |
-| **Node.js & npm** | TypeScript LSP, Prettier, Jest | [nodejs.org](https://nodejs.org) or use nvm |
+| **Node.js & npm** | TypeScript LSP, Prettier | [nodejs.org](https://nodejs.org) or use nvm |
 | **ripgrep** | Telescope live grep | `sudo apt install ripgrep` or `brew install ripgrep` |
 | **Nerd Font** | Icons in file tree and UI | [nerdfonts.com](https://www.nerdfonts.com/) |
 
@@ -78,21 +75,15 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
    git clone https://github.com/marquesVF/init.lua.git ~/.config/nvim
    ```
 
-3. **Create the undo directory** (for persistent undo history):
-
-   ```bash
-   mkdir -p ~/.vim/undodir
-   ```
-
-4. **Open Neovim**:
+3. **Open Neovim**:
 
    ```bash
    nvim
    ```
 
-   On first launch, [lazy.nvim](https://github.com/folke/lazy.nvim) will automatically install itself and all plugins.
+   On first launch, [lazy.nvim](https://github.com/folke/lazy.nvim) will automatically install itself and all plugins. Persistent undo history is created automatically under `stdpath("state")/undo`.
 
-5. **Install language servers** (automatic via Mason):
+4. **Install language servers** (automatic via Mason):
 
    The configuration will automatically install these LSP servers on first use:
    - `ts_ls` — TypeScript/JavaScript
@@ -115,11 +106,12 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 
 | Mapping | Description |
 |---------|-------------|
-| `<leader>pv` | Open netrw file explorer |
-| `<leader>q` | Close current buffer |
+| `<leader>q` | Close current buffer (refuses if modified; force with `:bd!`) |
 | `<leader>da` | Close all buffers except current |
+| `<leader>ls` | List buffers |
 | `<leader>f` | Format current file |
-| `<leader><leader>` | Source current file |
+| `<leader>s` | Search word under cursor (visual mode: search selection) |
+| `<leader><leader>` | Reload configuration |
 
 ### Navigation
 
@@ -129,6 +121,8 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | `<C-d>` | Scroll down (centered) |
 | `<C-u>` | Scroll up (centered) |
 | `n` / `N` | Next/previous search result (centered) |
+| `<leader>qf` | Go to first error in quickfix list |
+| `[q` / `]q` | Previous/next quickfix item (centered) |
 
 ### Telescope (Fuzzy Finder)
 
@@ -143,11 +137,23 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 
 | Mapping | Description |
 |---------|-------------|
-| `<C-n>` | Toggle file tree |
+| `<C-n>` | Toggle file tree (preserves window size) |
 | `<leader>it` | Reveal current file in tree |
 | `l` | Open file/expand folder |
 | `h` | Collapse folder |
 | `v` | Open in vertical split |
+
+### Buffers (barbar)
+
+| Mapping | Description |
+|---------|-------------|
+| `<leader>,` / `<leader>.` | Previous/next buffer |
+| `<leader><` / `<leader>>` | Move current buffer left/right |
+| `<leader>1` – `<leader>9` | Go to buffer at position N |
+| `<leader>0` | Go to last buffer |
+| `<leader>c` | Close buffer |
+| `<C-w><C-p>` | Buffer picker mode |
+| `<leader>bb` / `<leader>bd` / `<leader>bl` | Order buffers by number/directory/language |
 
 ### LSP
 
@@ -161,6 +167,7 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | `<leader>of` | Open diagnostics float |
 | `<leader>vws` | Workspace symbol search |
 | `[d` / `]d` | Next/previous diagnostic |
+| `<C-h>` (insert) | Signature help |
 
 ### TypeScript Specific
 
@@ -177,6 +184,7 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | `<leader>gid` | Git diff |
 | `<leader>gdf` | Git diff (vertical split) |
 | `<leader>gim` | Git mergetool |
+| `:Browse <url>` | Open URL in browser |
 
 ### Rust
 
@@ -184,21 +192,13 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 |---------|-------------|
 | `<leader>rr` | Rust runnables |
 
-### Jest Testing
-
-| Mapping | Description |
-|---------|-------------|
-| `<leader>lj` | Run test under cursor |
-| `<leader>rj` | Run all tests in file |
-| `<leader>dj` | Debug test under cursor |
-
 ### Terminal
 
 | Mapping | Description |
 |---------|-------------|
-| `<leader>nt` | New horizontal terminal |
-| `<leader>nvt` | New vertical terminal |
-| `<Esc>` | Exit terminal mode |
+| `<leader>nt` | New horizontal terminal (enters insert mode) |
+| `<leader>nvt` | New vertical terminal (enters insert mode) |
+| `<Esc>` (terminal) | Exit terminal mode |
 
 ### Window Management
 
@@ -221,31 +221,38 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | [lazy.nvim](https://github.com/folke/lazy.nvim) | Plugin manager |
 | [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) | Fuzzy finder |
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Syntax highlighting |
-| [lsp-zero.nvim](https://github.com/VonHeikemen/lsp-zero.nvim) | LSP setup helper |
+| [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | LSP server configurations |
 | [mason.nvim](https://github.com/williamboman/mason.nvim) | LSP server manager |
+| [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim) | Bridge between mason and lspconfig |
 | [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) | Autocompletion |
 | [LuaSnip](https://github.com/L3MON4D3/LuaSnip) | Snippet engine |
+| [lspkind.nvim](https://github.com/onsails/lspkind.nvim) | Icons in completion menu |
 | [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) | File explorer |
-| [barbar.nvim](https://github.com/romgrk/barbar.nvim) | Tab/buffer line |
+| [barbar.nvim](https://github.com/romgrk/barbar.nvim) | Buffer line |
 | [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) | Status line |
 | [noice.nvim](https://github.com/folke/noice.nvim) | UI for messages and cmdline |
 | [nvim-notify](https://github.com/rcarriga/nvim-notify) | Notification manager |
-| [vscode.nvim](https://github.com/Mofiqul/vscode.nvim) | VS Code color scheme |
-| [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) | Tokyo Night color scheme |
+| [vscode.nvim](https://github.com/Mofiqul/vscode.nvim) | VS Code color scheme (active) |
+| [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) | Tokyo Night color scheme (alternative) |
 | [vim-fugitive](https://github.com/tpope/vim-fugitive) | Git integration |
-| [nvim-blame-line](https://github.com/tveskag/nvim-blame-line) | Git blame |
+| [vim-rhubarb](https://github.com/tpope/vim-rhubarb) | GitHub integration for fugitive |
+| [nvim-blame-line](https://github.com/tveskag/nvim-blame-line) | Git blame in status line |
+| [vim-signify](https://github.com/mhinz/vim-signify) | Git change signs in the gutter |
 | [rustaceanvim](https://github.com/mrcjkb/rustaceanvim) | Rust development tools |
-| [jester](https://github.com/David-Kunz/jester) | Jest test runner |
-| [none-ls.nvim](https://github.com/nvimtools/none-ls.nvim) | Formatting/diagnostics |
+| [none-ls.nvim](https://github.com/nvimtools/none-ls.nvim) | LSP-based formatting/diagnostics |
 | [prettier.nvim](https://github.com/MunifTanjim/prettier.nvim) | Prettier integration |
 | [auto-session](https://github.com/rmagatti/auto-session) | Session management |
+| [auto-save.nvim](https://github.com/Pocco81/auto-save.nvim) | Save on focus lost/idle |
 | [undotree](https://github.com/mbbill/undotree) | Undo history visualizer |
 | [auto-pairs](https://github.com/jiangmiao/auto-pairs) | Auto-close brackets |
 | [nerdcommenter](https://github.com/preservim/nerdcommenter) | Code commenting |
 | [goto-preview](https://github.com/rmagatti/goto-preview) | Floating preview windows |
+| [lspsaga.nvim](https://github.com/glepnir/lspsaga.nvim) | Enhanced LSP UI |
+| [nvim-dap](https://github.com/mfussenegger/nvim-dap) | Debug Adapter Protocol |
 | [oil.nvim](https://github.com/stevearc/oil.nvim) | File explorer as buffer |
 | [markview.nvim](https://github.com/OXY2DEV/markview.nvim) | Markdown preview |
 | [csvview.nvim](https://github.com/hat0uma/csvview.nvim) | CSV file viewer |
+| [vim-jsx-pretty](https://github.com/maxmellon/vim-jsx-pretty) | JSX/TSX syntax highlighting |
 
 ## Troubleshooting
 
