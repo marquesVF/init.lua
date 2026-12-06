@@ -29,12 +29,10 @@ return {
     -- Treesitter and Markdown preview
     {
         "nvim-treesitter/nvim-treesitter",
-        branch = "master",
+        lazy = false,
         build = ":TSUpdate",
         dependencies = { "OXY2DEV/markview.nvim" },
-        lazy = false,
     },
-    { "nvim-treesitter/playground" },
 
     -- Session management
     { "rmagatti/auto-session" },
@@ -103,7 +101,6 @@ return {
     -- Debugging
     { "nvim-lua/plenary.nvim" },
     { "mfussenegger/nvim-dap" },
-    { "David-Kunz/jester" },
 
     -- File system
     { "stevearc/oil.nvim" },

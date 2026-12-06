@@ -1,33 +1,39 @@
-require 'nvim-treesitter.configs'.setup {
-    -- A list of parser names, or "all" (the five listed parsers should always be installed)
-    ensure_installed = {
-        "javascript",
-        "typescript",
-        "c",
-        "lua",
-        "vim",
-        "vimdoc",
-        "query",
-        "rust",
-        "tsx",
-        "bash",
-        "html"
-    },
-
-    -- Install parsers synchronously (only applied to `ensure_installed`)
-    sync_install = false,
-
-    -- Automatically install missing parsers when entering buffer
-    -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-    auto_install = true,
-
-    highlight = {
-        enable = true,
-
-        -- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-        -- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-        -- Using this option may slow down your editor, and you may see some duplicate highlights.
-        -- Instead of true it can also be a list of languages
-        additional_vim_regex_highlighting = false,
-    },
+-- nvim-treesitter `main` branch API (requires Neovim >= 0.12).
+-- The old `require 'nvim-treesitter.configs'.setup { highlight = {...} }`
+-- API belongs to the frozen `master` branch and is incompatible with 0.12.
+local languages = {
+    "c",
+    "bash",
+    "html",
+    "javascript",
+    "json",
+    "lua",
+    "markdown",
+    "markdown_inline",
+    "python",
+    "query",
+    "rust",
+    "tsx",
+    "typescript",
+    "vim",
+    "vimdoc",
 }
+
+-- Install parsers asynchronously (no-op if already installed).
+-- Use :TSInstall <language> for individual languages, :TSUpdate to update.
+require("nvim-treesitter").install(languages)
+
+-- Enable native tree-sitter highlighting, falling back to regex syntax
+-- highlighting when no parser/queries are available for a filetype.
+vim.api.nvim_create_autocmd("FileType", {
+    callback = function(ev)
+        local ok = pcall(vim.treesitter.start, ev.buf)
+        if ok then
+            -- Native tree-sitter based indenting where available (experimental).
+            vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        else
+            -- Fallback to Vim's old regex syntax highlighting.
+            vim.bo[ev.buf].syntax = "on"
+        end
+    end,
+})
