@@ -142,6 +142,11 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | `l` | Open file/expand folder |
 | `h` | Collapse folder |
 | `v` | Open in vertical split |
+| `<leader>sg` | Live grep in the folder under the cursor (pre-filled with the word under the cursor) |
+| `<leader>sG` | Live grep in the folder under the cursor (empty prompt to type a new query) |
+
+> The `<leader>sg` / `<leader>sG` mappings are local to the tree window. If the cursor is
+> on a file, the search is scoped to that file's parent folder.
 
 ### Buffers (barbar)
 

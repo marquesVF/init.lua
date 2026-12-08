@@ -40,6 +40,26 @@ end
 vim.keymap.set("n", "<C-n>", toggle_tree, { desc = "Toggle nvim-tree (preserve size)" })
 vim.keymap.set("n", "<leader>it", vim.cmd.NvimTreeFindFile, { desc = "Reveal file in nvim-tree" })
 
+-- Telescope live_grep scoped to the directory under the cursor in the tree
+local function grep_in_dir(use_cword)
+  local node = api.tree.get_node_under_cursor()
+  if node == nil then
+    return
+  end
+  local dir
+  if node.type == "directory" then
+    dir = node.absolute_path
+  else
+    dir = vim.fn.fnamemodify(node.absolute_path, ":h")
+  end
+
+  require("telescope.builtin").live_grep({
+    cwd = dir,
+    -- pre-fill with the word under the cursor (delete it to type a new one)
+    default_text = use_cword and vim.fn.expand("<cword>") or "",
+  })
+end
+
 -- Custom mappings when tree opens
 local function my_on_attach(bufnr)
   api.config.mappings.default_on_attach(bufnr)
@@ -52,6 +72,10 @@ local function my_on_attach(bufnr)
   vim.keymap.set("n", "h", api.node.navigate.parent_close, opts("Close Directory"))
   vim.keymap.set("n", "v", api.node.open.vertical, opts("Open: Vertical Split"))
   vim.keymap.set("n", "?", api.tree.toggle_help, opts("Help"))
+  -- grep in the folder under the cursor, pre-filled with the word under the cursor
+  vim.keymap.set("n", "<leader>sg", function() grep_in_dir(true) end, opts("Telescope grep in folder under cursor"))
+  -- same folder, but with an empty prompt to type a new search
+  vim.keymap.set("n", "<leader>sG", function() grep_in_dir(false) end, opts("Telescope grep in folder under cursor (new query)"))
 end
 
 -- Setup nvim-tree with updated config
