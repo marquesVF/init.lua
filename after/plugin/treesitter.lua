@@ -19,9 +19,21 @@ local languages = {
     "vimdoc",
 }
 
--- Install parsers asynchronously (no-op if already installed).
--- Use :TSInstall <language> for individual languages, :TSUpdate to update.
-require("nvim-treesitter").install(languages)
+-- nvim-treesitter's `main` branch compiles parsers with the external
+-- `tree-sitter` CLI. Do not start a failed installation for every parser when
+-- it is absent; install it with `brew install tree-sitter-cli` (or npm) and
+-- restart Neovim.
+if vim.fn.executable("tree-sitter") == 1 then
+    -- Install parsers asynchronously (no-op if already installed).
+    -- Use :TSInstall <language> for individual languages, :TSUpdate to update.
+    require("nvim-treesitter").install(languages)
+else
+    vim.notify_once(
+        "nvim-treesitter requires the `tree-sitter` CLI to install parsers. "
+            .. "Install it with: brew install tree-sitter-cli",
+        vim.log.levels.WARN
+    )
+end
 
 -- Enable native tree-sitter highlighting, falling back to regex syntax
 -- highlighting when no parser/queries are available for a filetype.

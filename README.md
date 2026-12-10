@@ -39,7 +39,7 @@ This Neovim configuration is designed for modern developers who work across mult
 |------------|---------|--------------|
 | **Rust & Cargo** | Rust development | [rustup.rs](https://rustup.rs) |
 | **Python 3** | Python development | System package manager |
-| **tree-sitter CLI** | Parser auto-installation | `npm install -g tree-sitter-cli` |
+| **tree-sitter CLI** | Parser auto-installation | `brew install tree-sitter-cli` or `npm install -g tree-sitter-cli` |
 | **prettier** | Code formatting | `npm install -g prettier` |
 
 ### Nerd Font Installation

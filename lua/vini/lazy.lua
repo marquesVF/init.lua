@@ -18,7 +18,9 @@ return {
     -- Telescope
     {
         "nvim-telescope/telescope.nvim",
-        tag = "0.1.8",
+        -- 0.2.x uses Neovim's native Tree-sitter API and supports
+        -- nvim-treesitter's `main` branch on Neovim 0.12.
+        tag = "v0.2.1",
         dependencies = { "nvim-lua/plenary.nvim" },
     },
 
