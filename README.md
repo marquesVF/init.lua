@@ -134,6 +134,8 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | `<leader>ff` | Find files |
 | `<C-p>` | Git files |
 | `<leader>fg` | Live grep (search text) |
+| `<leader>fr` | Resume the most recent Telescope search |
+| `<C-k>` / `<C-j>` | In a Telescope prompt, previous/next search text |
 | `<leader>fb` | List open buffers |
 
 ### File Tree (nvim-tree)

@@ -2,10 +2,24 @@ local builtin = require('telescope.builtin')
 local actions = require('telescope.actions')
 local state = require('telescope.actions.state')
 
+-- Keep prior prompts available after a picker is closed. In a Telescope
+-- prompt, <C-k>/<C-j> move backward/forward through that history.
+require('telescope').setup({
+    defaults = {
+        mappings = {
+            i = {
+                ['<C-k>'] = actions.cycle_history_prev,
+                ['<C-j>'] = actions.cycle_history_next,
+            },
+        },
+    },
+})
+
 vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Find files' })
 vim.keymap.set('n', '<C-p>', builtin.git_files, { desc = 'Git files' })
 -- Install the following dependency for grep search to work: https://github.com/BurntSushi/ripgrep#installation
 vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Live grep' })
+vim.keymap.set('n', '<leader>fr', builtin.resume, { desc = 'Resume latest Telescope search' })
 
 -- Modal buffer picker: centered float, most-recently-used order,
 -- <C-x> deletes the buffer under the cursor.
