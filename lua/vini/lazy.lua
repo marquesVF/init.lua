@@ -87,6 +87,12 @@ return {
             require("goto-preview").setup {}
         end,
     },
+    {
+        "iamcco/markdown-preview.nvim",
+        cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
+        ft = { "markdown" },
+        build = "cd app && npm install",
+    },
 
     -- Rust
     { "mrcjkb/rustaceanvim", version = '^6' }, -- It is suggested to pin to tagged releases to avoid breaking changes.
