@@ -115,6 +115,7 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | `<leader>s` | Search word under cursor (visual mode: search selection) |
 | `<leader>pv` | Open netrw file explorer |
 | `<leader><leader>` | Reload configuration |
+| `<leader>?` | Search documented shortcuts in a floating picker (by key or description) |
 
 ### Navigation
 
