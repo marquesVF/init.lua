@@ -115,7 +115,7 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | `<leader>s` | Search word under cursor (visual mode: search selection) |
 | `<leader>pv` | Open netrw file explorer |
 | `<leader><leader>` | Reload configuration |
-| `<leader>?` | Search documented shortcuts in a floating picker (by key or description) |
+| `<leader>?` | Search documented shortcuts in a floating picker (by key or description; `<C-d>`/`<C-u>` scroll the preview) |
 
 ### Navigation
 
@@ -137,6 +137,8 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | `<leader>fg` | Live grep (search text) |
 | `<leader>fr` | Resume the most recent Telescope search |
 | `<C-k>` / `<C-j>` | In a Telescope prompt, previous/next search text |
+| `<C-d>` / `<C-u>` | In a Telescope prompt, scroll the preview down/up |
+| `<C-f>` | In a Telescope prompt, scroll the preview left |
 | `<leader>fb` | List open buffers |
 
 ### File Tree (nvim-tree)
