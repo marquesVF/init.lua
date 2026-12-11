@@ -112,6 +112,7 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | `<leader>da` | Close all buffers except current |
 | `<leader>ls` | List buffers |
 | `<leader>f` | Format current file |
+| `<leader>tw` | Toggle line wrapping in the current window |
 | `<leader>s` | Search word under cursor (visual mode: search selection) |
 | `<leader>pv` | Open netrw file explorer |
 | `<leader><leader>` | Reload configuration |

@@ -36,6 +36,12 @@ vim.keymap.set("n", "<leader>ls", ':ls<CR>')
 -- end buffers
 vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
 
+-- toggle line wrapping in the current window
+vim.keymap.set("n", "<leader>tw", function()
+    vim.wo.wrap = not vim.wo.wrap
+    vim.notify("Line wrapping " .. (vim.wo.wrap and "enabled" or "disabled"), vim.log.levels.INFO)
+end, { desc = "Toggle line wrapping in current window" })
+
 -- reload config safely (never source a .lua file as vimscript)
 vim.keymap.set("n", "<leader><leader>", function()
     for _, mod in pairs(package.loaded) do
