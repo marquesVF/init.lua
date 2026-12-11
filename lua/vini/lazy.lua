@@ -43,6 +43,7 @@ return {
 
     -- Git related
     { "tpope/vim-fugitive" },
+    { "lewis6991/gitsigns.nvim" },
     { "tveskag/nvim-blame-line" },
     { "tpope/vim-rhubarb" },
 
@@ -77,7 +78,6 @@ return {
     { "onsails/lspkind.nvim" },
     { "nvim-lualine/lualine.nvim" },
     { "glepnir/lspsaga.nvim" },
-    { "mhinz/vim-signify" },
     { "Pocco81/auto-save.nvim" },
 
     -- Preview

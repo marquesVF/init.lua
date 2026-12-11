@@ -1,0 +1,27 @@
+require("gitsigns").setup({
+  on_attach = function(bufnr)
+    -- Jump between hunks with ]c / [c, counts supported: 2]c
+    local opts = { buffer = bufnr, remap = false }
+    vim.keymap.set("n", "]c", function()
+      require("gitsigns").next_hunk({ navigation_message = false })
+    end, opts)
+    vim.keymap.set("n", "[c", function()
+      require("gitsigns").prev_hunk({ navigation_message = false })
+    end, opts)
+    vim.keymap.set("n", "]C", function()
+      require("gitsigns").next_hunk({ navigation_message = false }, "last")
+    end, opts)
+    vim.keymap.set("n", "[C", function()
+      require("gitsigns").prev_hunk({ navigation_message = false }, "last")
+    end, opts)
+    vim.keymap.set("n", "<leader>hp", "<cmd>Gitsigns preview_hunk<CR>", { desc = "[G]it [p]review hunk", buffer = bufnr })
+    vim.keymap.set("n", "<leader>hb", "<cmd>Gitsigns blame_line<CR>", { desc = "[G]it blame [b]line", buffer = bufnr })
+    vim.keymap.set("n", "<leader>hs", "<cmd>Gitsigns stage_hunk<CR>", { desc = "[G]it [s]tage hunk", buffer = bufnr })
+    vim.keymap.set("n", "<leader>hr", "<cmd>Gitsigns reset_hunk<CR>", { desc = "[G]it [r]eset hunk", buffer = bufnr })
+    vim.keymap.set("v", "<leader>hs", ":Gitsigns stage_hunk<CR>", { desc = "[G]it [s]tage hunk" })
+    vim.keymap.set("v", "<leader>hr", ":Gitsigns reset_hunk<CR>", { desc = "[G]it [r]eset hunk" })
+    vim.keymap.set("n", "<leader>hS", "<cmd>Gitsigns stage_buffer<CR>", { desc = "[G]it [S]tage buffer" })
+    vim.keymap.set("n", "<leader>hR", "<cmd>Gitsigns reset_buffer<CR>", { desc = "[G]it [R]eset buffer" })
+    vim.keymap.set("n", "<leader>hu", "<cmd>Gitsigns undo_stage<CR>", { desc = "[G]it [u]ndo stage" })
+  end,
+})

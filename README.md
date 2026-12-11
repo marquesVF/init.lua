@@ -19,7 +19,7 @@ This Neovim configuration is designed for modern developers who work across mult
 - 🎨 **VS Code Theme** — Familiar dark theme with transparency
 - 🔧 **Formatting** — Prettier integration for web development
 - 🦀 **Rust Tools** — Enhanced Rust development experience
-- 📊 **Git Integration** — Fugitive, blame line, and diff tools
+- 📊 **Git Integration** — Fugitive, gitsigns (hunk navigation, staging, and blame), and diff tools
 - 💾 **Session Management** — Auto-save and restore sessions
 - 📝 **Modern UI** — Noice command line, notifications, and status line
 
@@ -193,11 +193,23 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 
 | Mapping | Description |
 |---------|-------------|
-| `<leader>gib` | Git blame |
-| `<leader>gid` | Git diff |
+| `<leader>gib` | Git blame (fugitive) |
+| `<leader>gid` | Git diff (fugitive) |
 | `<leader>gdf` | Git diff (vertical split) |
-| `<leader>gim` | Git mergetool |
+| `<leader>gim` | Git mergetool (fugitive) |
 | `:Browse <url>` | Open URL in browser |
+
+#### Git Hunks (gitsigns)
+
+| Mapping | Description |
+|---------|-------------|
+| `]c` / `[c` | Jump to next/previous git change (counts supported, e.g. `2]c`) |
+| `]C` / `[C` | Jump to the last/first git change (wrapping) |
+| `<leader>hp` | Preview hunk under cursor |
+| `<leader>hb` | Blame current line |
+| `<leader>hs` / `<leader>hr` | Stage / reset hunk (visual mode supported) |
+| `<leader>hS` / `<leader>hR` | Stage / reset entire buffer |
+| `<leader>hu` | Undo stage |
 
 ### Rust
 
@@ -249,8 +261,8 @@ Then set your terminal emulator to use **FiraCode Nerd Font**.
 | [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) | Tokyo Night color scheme (alternative) |
 | [vim-fugitive](https://github.com/tpope/vim-fugitive) | Git integration |
 | [vim-rhubarb](https://github.com/tpope/vim-rhubarb) | GitHub integration for fugitive |
+| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git change signs in the gutter, hunk navigation, and staging |
 | [nvim-blame-line](https://github.com/tveskag/nvim-blame-line) | Git blame in status line |
-| [vim-signify](https://github.com/mhinz/vim-signify) | Git change signs in the gutter |
 | [rustaceanvim](https://github.com/mrcjkb/rustaceanvim) | Rust development tools |
 | [none-ls.nvim](https://github.com/nvimtools/none-ls.nvim) | LSP-based formatting/diagnostics |
 | [prettier.nvim](https://github.com/MunifTanjim/prettier.nvim) | Prettier integration |
