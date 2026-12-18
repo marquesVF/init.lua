@@ -141,6 +141,24 @@ vim.lsp.config('jsonls', {
 
 vim.lsp.config('pyright', {
   capabilities = capabilities,
+  before_init = function(_, config)
+    -- Prefer the environment in the directory where Neovim was opened,
+    -- then look from the LSP project root upwards.
+    local starts = { vim.fn.getcwd(), config.root_dir }
+    for _, start in ipairs(starts) do
+      for dir in vim.fs.parents(start .. '/') do
+        for _, python in ipairs({ '.venv/bin/python', '.venv/Scripts/python.exe' }) do
+          local path = vim.fs.joinpath(dir, python)
+          if vim.fn.executable(path) == 1 then
+            config.settings = config.settings or {}
+            config.settings.python = config.settings.python or {}
+            config.settings.python.pythonPath = path
+            return
+          end
+        end
+      end
+    end
+  end,
 })
 
 vim.lsp.config('rust_analyzer', {
