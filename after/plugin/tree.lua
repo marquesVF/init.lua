@@ -72,6 +72,17 @@ local function my_on_attach(bufnr)
   vim.keymap.set("n", "h", api.node.navigate.parent_close, opts("Close Directory"))
   vim.keymap.set("n", "v", api.node.open.vertical, opts("Open: Vertical Split"))
   vim.keymap.set("n", "?", api.tree.toggle_help, opts("Help"))
+  local disk_usage_notify = require("notify").instance({ level = vim.log.levels.INFO }, true)
+  vim.keymap.set("n", "<leader>du", function()
+    local node = api.tree.get_node_under_cursor()
+    if not node then return end
+    vim.system({ "du", "-sh", "--", node.absolute_path }, { text = true }, function(result)
+      vim.schedule(function()
+        local message = result.code == 0 and result.stdout or result.stderr
+        disk_usage_notify(vim.trim(message or ""), result.code == 0 and vim.log.levels.INFO or vim.log.levels.ERROR, { title = "Disk usage" })
+      end)
+    end)
+  end, opts("Disk usage"))
   -- grep in the folder under the cursor, pre-filled with the word under the cursor
   vim.keymap.set("n", "<leader>sg", function() grep_in_dir(true) end, opts("Telescope grep in folder under cursor"))
   -- same folder, but with an empty prompt to type a new search
